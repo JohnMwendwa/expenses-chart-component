@@ -2,10 +2,13 @@ const days = document.querySelectorAll(".graph__bar");
 
 const updateGraph = async () => {
   const data = await fetchGraphData();
-  const currentDay = new Date().getDay() - 1;
+  // Convert JavaScript's Sunday-first index to the chart's Monday-first order.
+  const currentDay = (new Date().getDay() + 6) % 7;
 
   if (data) {
     data.forEach((item, index) => {
+      if (!days[index]) return;
+
       days[index].setAttribute("data-tooltip", item.amount);
       days[index].innerHTML = `
         <span class="tooltip"> $${item.amount}</span>
